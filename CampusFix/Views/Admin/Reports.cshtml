@@ -1,0 +1,5 @@
+@model List<TicketRow>
+@{ViewData["Title"]="Reports";}
+<div class="pagetop"><div><div class="eyebrow">Campus operations</div><h1>Complaint reports</h1><p>Filter by submission date, category, priority, or status and export the matching records.</p></div>
+<a class="primary" href="@("/Admin/Export"+Context.Request.QueryString)">Download CSV ↓</a></div>
+<section class="panel"><partial name="_Filters"/><div class="panelhead"><h2>Report preview</h2><small>@Model.Count records</small></div><partial name="_Tickets" model="Model"/></section>

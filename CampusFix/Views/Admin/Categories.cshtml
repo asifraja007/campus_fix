@@ -1,0 +1,6 @@
+@model List<Category>
+@{ViewData["Title"]="Categories";}
+<div class="pagetop"><div><h1>Categories</h1><p>Organize the types of issues students can report.</p></div></div>
+<section class="panel"><h2>Add a category</h2><form class="inlineform" asp-action="SaveCategory" method="post"><label>Category name<input name="name" required maxlength="60" placeholder="e.g. Sports facilities"/></label><button class="primary">Add category</button></form></section>
+<section class="panel"><h2>Category directory</h2>@foreach(var c in Model){<div class="categoryrow"><form asp-action="SaveCategory" method="post"><input type="hidden" name="id" value="@c.Id"/><input aria-label="Category name" name="name" value="@c.Name" required maxlength="60"/><button class="secondary">Rename</button></form>
+<form asp-action="DeleteCategory" method="post" data-confirm="Remove this category?"><input type="hidden" name="id" value="@c.Id"/><button class="danger">Remove</button></form></div>}</section>

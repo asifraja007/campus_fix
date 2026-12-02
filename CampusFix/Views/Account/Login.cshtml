@@ -1,0 +1,10 @@
+@model LoginForm
+@{ViewData["Title"]="Sign in";}
+<section class="authwrap"><div class="authart"><div class="eyebrow">Campus service desk</div><h1>Welcome<br/>back.</h1><p>Sign in to follow the work happening around campus.</p><span class="artmark" aria-hidden="true">✳</span></div>
+<form class="authform" asp-action="Login" method="post"><h2>Sign in to CampusFix</h2><div asp-validation-summary="All" class="validation"></div>
+
+<label asp-for="Email"></label><input asp-for="Email" type="email" autocomplete="username" required/>
+<label asp-for="Password"></label><input asp-for="Password" autocomplete="current-password" required/>
+
+<button class="primary">Sign in →</button><p>New student? <a href="/Account/Register">Create an account</a></p></form></section>
+@section Scripts{<partial name="_ValidationScriptsPartial"/>}

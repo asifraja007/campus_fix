@@ -1,0 +1,15 @@
+@model Complaint
+@{ViewData["Title"]="Complaint details";var admin=User.IsInRole("Admin");}
+<div class="pagetop"><div><div class="eyebrow">Complaint / CF-@Model.Id.ToString("D4")</div><h1>@Model.Title</h1><p>@Model.Location · Submitted @Model.Created.ToString("dd MMM yyyy") by @Model.Student.FullName</p></div><a class="secondary" href="/Tickets">← Complaints</a></div>
+<div class="columns"><div><section class="panel"><div class="panelhead"><h2>Issue details</h2><span class="pill s-@Model.Status">@Labels.StageName(Model.Status)</span></div>
+<p class="bodytext">@Model.Description</p><dl><dt>Category</dt><dd>@Model.Category.Name</dd><dt>Priority</dt><dd>@Model.Priority</dd><dt>Department</dt><dd>@(Model.Department?.Name??"Unassigned")</dd></dl>
+@if(Model.Image!=null){<a href="/Tickets/Image/@Model.Id"><img class="evidence" src="/Tickets/Image/@Model.Id" alt="Supporting image for this complaint"/></a>}</section>
+<section class="panel"><h2>Complaint history</h2><ol class="timeline">@foreach(var e in Model.Updates.OrderByDescending(x=>x.Created)){<li><strong>@Labels.StageName(e.Status)</strong><small>@e.Created.ToString("dd MMM yyyy · HH:mm") UTC · @e.Actor</small><p>@e.Note</p></li>}</ol></section></div>
+<div>
+@if(admin){<form class="panel formpanel" asp-action="Triage" asp-route-id="@Model.Id" method="post"><h2>Manage complaint</h2><input type="hidden" name="revision" value="@Model.Revision"/>
+<label for="stage">Status</label><select id="stage" name="status">@foreach(var s in Enum.GetValues<Stage>()){<option selected="@(Model.Status==s)" value="@s">@Labels.StageName(s)</option>}</select>
+<label for="priority">Priority</label><select id="priority" name="priority">@foreach(var p in Enum.GetValues<Priority>()){<option selected="@(Model.Priority==p)">@p</option>}</select>
+<label for="dept">Department</label><select id="dept" name="department"><option value="">Unassigned</option>@foreach(Department d in ViewBag.Departments){<option selected="@(Model.DepartmentId==d.Id)" value="@d.Id">@d.Name</option>}</select>
+<label for="remarks">Resolution or update remarks</label><textarea id="remarks" name="remarks" maxlength="1200" rows="4"></textarea><button class="primary">Save update</button></form>}
+@if(admin || Model.Status==Stage.Pending){<section class="panel"><h2>Complaint actions</h2><div class="actions">@if(!admin){<a class="secondary" href="/Tickets/Edit/@Model.Id">Edit details</a>}
+<form asp-action="Delete" asp-route-id="@Model.Id" method="post" data-confirm="Delete this complaint and its history?"><input type="hidden" name="revision" value="@Model.Revision"/><button class="danger">Delete complaint</button></form></div></section>}</div></div>

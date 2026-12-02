@@ -1,0 +1,17 @@
+@model Overview
+@{ViewData["Title"]="Overview";var admin=User.IsInRole("Admin");var pct=Model.Total==0?0:(int)Math.Round(100.0*Model.Resolved/Model.Total);}
+<div class="pagetop"><div><div class="eyebrow"><span class="live"></span> @(admin?"Campus operations":"Student services")</div><h1>@(admin?"Campus overview":"My overview")</h1><p>@(admin?"Monitor reports, assignments, and resolution across campus.":"Track your campus issues from submission to resolution.")</p></div>
+<a class="primary" href="@(admin?"/Tickets":"/Tickets/Create")">@(admin?"Manage complaints →":"+ Report an issue")</a></div>
+<div class="metrics">
+@foreach(var metric in new[]{("All complaints",Model.Total,"◈"),("Pending review",Model.Pending,"◷"),("Resolved",Model.Resolved,"✓"),(admin?"Registered students":"Resolution rate",admin?Model.Students:pct,"◎")}){
+<div class="metric"><span>@metric.Item1</span><i>@metric.Item3</i><strong>@metric.Item2@(metric.Item1=="Resolution rate"?"%":"")</strong></div>}</div>
+<div class="charts"><section class="panel"><div class="panelhead"><h2>Complaint activity</h2><small>Last 6 months</small></div>
+<div class="chartbox"><canvas id="trend" aria-label="Monthly complaint trend" role="img"></canvas></div>
+<details><summary>Monthly totals</summary>@foreach(var p in Model.Months){<small class="datum">@p.Label · @p.Count</small>}</details></section>
+<section class="panel"><div class="panelhead"><h2>By category</h2><small>@pct% resolved</small></div>
+@if(Model.Total>0){<div class="chartbox"><canvas id="categories" role="img" aria-label="Complaints by category"></canvas></div><details><summary>Category totals</summary>@foreach(var p in Model.Categories){<small class="datum">@p.Label · @p.Count</small>}</details>}else{<p>No categories to chart yet.</p>}</section></div>
+<section class="panel"><div class="panelhead"><h2>Recent complaints</h2><a href="/Tickets">View all →</a></div><partial name="_Tickets" model="Model.Recent"/></section>
+@section Scripts{
+<script id="chart-data" type="application/json">@Json.Serialize(new {months=Model.Months,categories=Model.Categories})</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script><script src="~/js/charts.js"></script>
+}

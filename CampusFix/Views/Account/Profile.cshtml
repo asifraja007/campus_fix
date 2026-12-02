@@ -1,0 +1,5 @@
+@model ProfileForm
+@{ViewData["Title"]="My profile";}
+<div class="pagetop"><div><h1>My profile</h1><p>@User.Identity!.Name</p></div></div>
+<form method="post" asp-action="Profile" class="panel formpanel"><div asp-validation-summary="All" class="validation"></div><label asp-for="FullName"></label><input asp-for="FullName" required/><label asp-for="Phone"></label><input asp-for="Phone" type="tel"/><button class="primary">Save profile</button></form>
+@section Scripts{<partial name="_ValidationScriptsPartial"/>}

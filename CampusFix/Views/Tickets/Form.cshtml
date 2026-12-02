@@ -1,0 +1,12 @@
+@model TicketForm
+@{var edit=ViewContext.RouteData.Values["action"]?.ToString()=="Edit";ViewData["Title"]=edit?"Edit complaint":"Report an issue";}
+<div class="pagetop"><div><div class="eyebrow">Student services</div><h1>@ViewData["Title"]</h1><p>Tell the service team what happened and where to find it.</p></div></div>
+<form method="post" enctype="multipart/form-data" class="panel formpanel">@Html.AntiForgeryToken()
+<div asp-validation-summary="All" class="validation"></div><input type="hidden" asp-for="Revision"/>
+<label asp-for="Title">Complaint title</label><input asp-for="Title" required minlength="5" maxlength="100" placeholder="e.g. Wi-Fi disconnects during lectures"/>
+<label asp-for="Location"></label><input asp-for="Location" required minlength="2" maxlength="100" placeholder="Building, room or area"/>
+<div class="pair"><div><label asp-for="CategoryId"></label><select asp-for="CategoryId" required asp-items="@(new SelectList(ViewBag.Categories,"Id","Name"))"><option value="">Select category</option></select></div><div><label asp-for="Priority"></label><select asp-for="Priority" asp-items="Html.GetEnumSelectList<Priority>()"></select></div></div>
+<label asp-for="Description">Issue description</label><textarea asp-for="Description" required minlength="10" maxlength="2500" rows="5" placeholder="Include details that will help the team resolve the issue."></textarea>
+<label asp-for="Attachment">Supporting image <small>Optional · PNG or JPEG · up to 3 MB</small></label><input asp-for="Attachment" type="file" accept="image/png,image/jpeg"/>
+<div class="actions"><button class="primary">@(edit?"Save changes":"Submit complaint") →</button><a href="/Tickets">Cancel</a></div></form>
+@section Scripts{<partial name="_ValidationScriptsPartial"/>}

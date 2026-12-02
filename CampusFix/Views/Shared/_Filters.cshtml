@@ -1,0 +1,8 @@
+@{TicketFilter f=ViewBag.Filter;var report=ViewContext.RouteData.Values["controller"]?.ToString()=="Admin";}
+<form method="get" class="filters">
+<label>Search<input name="Q" value="@f.Q" placeholder="Title, location or reference" /></label>
+<label>Status<select name="Status"><option value="">All statuses</option>@foreach(var s in Enum.GetValues<Stage>()){<option value="@s" selected="@(f.Status==s)">@Labels.StageName(s)</option>}</select></label>
+<label>Category<select name="CategoryId"><option value="">All categories</option>@foreach(Category c in ViewBag.Categories){<option value="@c.Id" selected="@(f.CategoryId==c.Id)">@c.Name</option>}</select></label>
+<label>Priority<select name="Priority"><option value="">All priorities</option>@foreach(var p in Enum.GetValues<Priority>()){<option value="@p" selected="@(f.Priority==p)">@p</option>}</select></label>
+@if(report){<label>From<input type="date" name="from" value="@Context.Request.Query["from"]"/></label><label>Through<input type="date" name="to" value="@Context.Request.Query["to"]"/></label>}
+<button class="secondary">Apply filters</button><a href="@(report?"/Admin/Reports":"/Tickets")">Clear</a></form>

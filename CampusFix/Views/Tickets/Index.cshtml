@@ -1,0 +1,5 @@
+@model List<TicketRow>
+@{ViewData["Title"]="Complaints";}
+<div class="pagetop"><div><div class="eyebrow">Service desk</div><h1>Complaints</h1><p>Search the register and open a complaint to view its history.</p></div>
+@if(User.IsInRole("Student")){<a class="primary" href="/Tickets/Create">+ Report an issue</a>}</div>
+<section class="panel"><partial name="_Filters"/><div class="panelhead"><h2>Complaint register</h2><small>@Model.Count results</small></div><partial name="_Tickets" model="Model"/></section>

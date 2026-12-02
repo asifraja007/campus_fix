@@ -1,0 +1,6 @@
+@model List<Member>
+@{ViewData["Title"]="Students";}
+<div class="pagetop"><div><h1>Student directory</h1><p>Review registered students and manage access to the service desk.</p></div></div>
+<section class="panel"><div class="panelhead"><h2>Registered students</h2><small>@Model.Count accounts</small></div><div class="tablewrap"><table><thead><tr><th>Student</th><th>Email</th><th>Phone</th><th>Access</th><th>Action</th></tr></thead><tbody>
+@foreach(var u in Model){var locked=u.LockoutEnd>DateTimeOffset.UtcNow;<tr><td>@u.FullName</td><td>@u.Email</td><td>@(u.PhoneNumber??"—")</td><td>@(locked?"Suspended":"Active")</td><td><form asp-action="Access" method="post" data-confirm="Change this student's access?"><input type="hidden" name="id" value="@u.Id"/><input type="hidden" name="suspend" value="@(locked?"false":"true")"/><button class="secondary">@(locked?"Restore access":"Suspend")</button></form></td></tr>}
+</tbody></table></div></section>
